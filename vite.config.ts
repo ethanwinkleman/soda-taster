@@ -98,7 +98,7 @@ export default defineConfig({
         theme_color: '#ff3d78',
         categories: ['food', 'lifestyle', 'utilities'],
         icons: [
-          { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+          { src: '/apple-touch-icon-v2.png', sizes: '180x180', type: 'image/png' },
           { src: '/icon-192.png',         sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/icon-512.png',         sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],

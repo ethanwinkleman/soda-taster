@@ -7,8 +7,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const svg = readFileSync(join(__dirname, '../public/favicon.svg'));
 
 // Apple Touch Icon — 180×180 PNG for Safari iOS
-await sharp(svg).resize(180, 180).png().toFile(join(__dirname, '../public/apple-touch-icon.png'));
-console.log('✓ apple-touch-icon.png (180×180)');
+// iOS rounds the corners itself and paints transparent pixels black, so this one gets a
+// square, opaque background. Bump the -vN suffix when the artwork changes (here, in
+// index.html and in vite.config.ts) so Safari does not reuse a cached icon.
+const squareSvg = Buffer.from(svg.toString().replace(' rx="14"', ''));
+await sharp(squareSvg).resize(180, 180).flatten({ background: '#ff3d78' }).png()
+  .toFile(join(__dirname, '../public/apple-touch-icon-v2.png'));
+console.log('✓ apple-touch-icon-v2.png (180×180)');
 
 // PWA icons required by Android install prompt
 await sharp(svg).resize(192, 192).png().toFile(join(__dirname, '../public/icon-192.png'));
